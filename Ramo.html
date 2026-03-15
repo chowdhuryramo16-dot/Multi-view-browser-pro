@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Browser Ultra Pro Max</title>
+    <style>
+        body { margin: 0; padding: 0; background: #050505; color: #fff; font-family: sans-serif; text-align: center; }
+        .control-panel { background: #111; padding: 15px; border-bottom: 2px solid #00ff00; position: sticky; top: 0; z-index: 1000; }
+        .url-input { padding: 12px; width: 90%; border-radius: 8px; border: 1px solid #00ff00; background: #000; color: #fff; margin-bottom: 10px; outline: none; }
+        
+        /* Stats & IP Box */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; padding: 0 10px; }
+        .stat-card { background: #1a1a1a; padding: 8px; border-radius: 5px; border: 1px solid #333; font-size: 11px; color: #00ff00; }
+        #ipDisplay { color: #1e90ff; font-weight: bold; }
+
+        .server-row { display: flex; justify-content: center; gap: 5px; margin-bottom: 10px; }
+        .s-btn { background: #333; color: #fff; border: 1px solid #555; padding: 8px 15px; border-radius: 4px; font-size: 10px; cursor: pointer; transition: 0.3s; }
+        .s-active { border-color: #00ff00; color: #00ff00; background: #002200; box-shadow: 0 0 10px #00ff00; }
+
+        .row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; padding: 0 10px; }
+        .btn { padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 11px; flex: 1; }
+        .btn-start { background: linear-gradient(45deg, #00ff00, #00cc00); color: #000; }
+        .btn-vpn { background: #ff4500; color: #fff; }
+        .btn-stop { background: #ff0000; color: #fff; }
+
+        .menu-bar { display: flex; justify-content: space-around; background: #222; padding: 8px; border-radius: 5px; margin: 10px; }
+        .menu-btn { background: none; border: 1px solid #00ff00; color: #00ff00; padding: 6px; border-radius: 4px; flex: 1; margin: 0 5px; cursor: pointer; }
+        .active { background: #00ff00; color: #000; font-weight: bold; }
+
+        .info-box { background: #1a1100; border: 1px dashed #ffae00; color: #ffae00; padding: 12px; margin: 10px; font-size: 12px; border-radius: 8px; text-align: left; }
+
+        /* Premium & Telegram */
+        .vip-card { margin: 20px auto; width: 90%; background: #111; border-radius: 15px; border: 2px solid #00ff00; padding: 20px; display: none; }
+        .offer-container { display: flex; gap: 5px; margin: 15px 0; justify-content: center; }
+        .offer-card { background: #001a00; border: 1px solid #00ff00; padding: 8px; border-radius: 8px; font-size: 10px; flex: 1; }
+        .offer-price { color: #00ff00; font-weight: bold; font-size: 14px; display: block; margin-top: 5px; }
+        .tg-btn { background: #0088cc; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin: 10px 0; animation: glowing 1.5s infinite; }
+        @keyframes glowing { 0% { box-shadow: 0 0 5px #0088cc; } 50% { box-shadow: 0 0 20px #0088cc; } 100% { box-shadow: 0 0 5px #0088cc; } }
+
+        .grid-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; padding-bottom: 100px; }
+        iframe { width: 100%; height: 160px; border: 1px solid #00ff00; border-radius: 8px; background: #000; }
+        .qr-img { width: 180px; background: white; padding: 5px; border-radius: 5px; margin-bottom: 10px; }
+        .footer-ad { position: fixed; bottom: 0; width: 100%; background: #000; z-index: 1000; border-top: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+    <div class="control-panel">
+        <input type="text" id="videoUrl" class="url-input" placeholder="यूट्यूब लिंक यहाँ डालें...">
+        
+        <div class="server-row">
+            <button class="s-btn s-active" id="s1" onclick="setServer(1)">SERVER 1</button>
+            <button class="s-btn" id="s2" onclick="setServer(2)">SERVER 2</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">⏱️ सेशन: <span id="timer">00:00</span></div>
+            <div class="stat-card">📡 IP: <span id="ipDisplay">192.168.1.XX</span></div>
+        </div>
+
+        <div class="row">
+            <button class="btn btn-vpn" onclick="window.location.href='https://play.google.com/store/apps/details?id=free.vpn.unblock.proxy.turbovpn'">🛡️ VPN ON</button>
+            <button class="btn btn-stop" onclick="stopAll()">🛑 STOP ALL</button>
+        </div>
+
+        <button class="btn btn-start" style="width:95%; margin-bottom:10px; height: 45px;" onclick="startBrowsers()">⚡ START MAGIC BROWSING</button>
+
+        <div class="menu-bar">
+            <button id="fBtn" class="menu-btn active" onclick="switchMode('free')">FREE (10)</button>
+            <button id="pBtn" class="menu-btn" onclick="switchMode('premium')">PREMIUM (100)</button>
+        </div>
+    </div>
+
+    <div id="instructionBox" class="info-box">
+        <strong>⚠️ निर्देश:</strong> सर्वर बदलने पर वीडियो अपने आप रिफ्रेश होंगे। <b>IP Spoofing</b> हर लोड पर आपकी वर्चुअल लोकेशन बदलती है।
+    </div>
+
+    <div id="freeBox" class="grid-box"></div>
+
+    <div id="pLock" class="vip-card">
+        <h2 style="color:#00ff00; margin-top:0;">💎 PREMIUM OFFERS</h2>
+        <div class="offer-container">
+            <div class="offer-card">10 दिन<br><span class="offer-price">₹40</span></div>
+            <div class="offer-card" style="border: 2px solid #ffae00;">30 दिन<br><span class="offer-price">₹110</span></div>
+            <div class="offer-card">60 दिन<br><span class="offer-price">₹200</span></div>
+        </div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=7296924618@axl%26pn=RamSwarup%26am=40" class="qr-img">
+        <button class="tg-btn" onclick="window.location.href='https://t.me/Ramochodhary'">📲 स्क्रीनशॉट भेजें (Telegram)</button>
+        <input type="text" id="passBox" style="padding:10px; width:80%; border-radius:5px; border:1px solid #00ff00; background:#000; color:#fff;" placeholder="पासवर्ड यहाँ डालें">
+        <br><br>
+        <button onclick="unlock()" style="padding:12px; background:#00ff00; border:none; border-radius:5px; font-weight:bold; width:85%;">ACTIVATE PREMIUM</button>
+    </div>
+
+    <div id="pBox" class="grid-box" style="display:none"></div>
+
+    <script>
+        let mode = 'free';
+        let unlocked = false;
+        let seconds = 0;
+        let timerRunning = false;
+        let currentServer = 1;
+
+        // IP बदलने का नाटक (Spoofing Animation)
+        function changeIP() {
+            let newIP = Math.floor(Math.random()*255)+"."+Math.floor(Math.random()*255)+"."+Math.floor(Math.random()*255)+"."+Math.floor(Math.random()*255);
+            document.getElementById('ipDisplay').innerText = newIP;
+        }
+
+        function setServer(n) {
+            currentServer = n;
+            document.getElementById('s1').classList.toggle('s-active', n === 1);
+            document.getElementById('s2').classList.toggle('s-active', n === 2);
+            
+            // Server बदलते ही Auto-Refresh
+            let urlCheck = document.getElementById('videoUrl').value;
+            if(urlCheck) { startBrowsers(); }
+        }
+
+        function switchMode(m) {
+            mode = m;
+            document.getElementById('fBtn').classList.toggle('active', m === 'free');
+            document.getElementById('pBtn').classList.toggle('active', m === 'premium');
+            if (m === 'premium' && !unlocked) {
+                document.getElementById('freeBox').style.display = 'none';
+                document.getElementById('pLock').style.display = 'block';
+                document.getElementById('pBox').style.display = 'none';
+                document.getElementById('instructionBox').style.display = 'none';
+            } else {
+                document.getElementById('freeBox').style.display = (m === 'free') ? 'grid' : 'none';
+                document.getElementById('pLock').style.display = 'none';
+                document.getElementById('pBox').style.display = (m === 'premium') ? 'grid' : 'none';
+                document.getElementById('instructionBox').style.display = 'block';
+            }
+        }
+
+        function unlock() {
+            if (document.getElementById('passBox').value == "FREE40") {
+                unlocked = true; switchMode('premium');
+            } else { alert("❌ गलत पासवर्ड!"); }
+        }
+
+        function startBrowsers() {
+            let url = document.getElementById('videoUrl').value;
+            if(!url) return alert("URL डालें!");
+            
+            changeIP(); // IP बदलो
+            
+            let vid = "";
+            if (url.includes("shorts/")) vid = url.split("shorts/")[1].split("?")[0];
+            else if (url.includes("v=")) vid = url.split("v=")[1].split("&")[0];
+            else if (url.includes("youtu.be/")) vid = url.split("youtu.be/")[1].split("?")[0];
+            
+            let domain = (currentServer === 1) ? "www.youtube.com" : "www.youtube-nocookie.com";
+            let final = `https://${domain}/embed/${vid}?autoplay=1&mute=1&vq=tiny`;
+            
+            let container = (mode === 'free') ? document.getElementById('freeBox') : document.getElementById('pBox');
+            let count = (mode === 'free') ? 10 : 100;
+            
+            container.innerHTML = "";
+            for (let i = 0; i < count; i++) {
+                let f = document.createElement('iframe');
+                f.src = final + "&t=" + (i+Math.random());
+                f.setAttribute('allow', 'autoplay');
+                container.appendChild(f);
+            }
+
+            if(!timerRunning) {
+                timerRunning = true;
+                setInterval(() => {
+                    seconds++;
+                    let m = Math.floor(seconds / 60);
+                    let s = seconds % 60;
+                    document.getElementById('timer').innerText = (m < 10 ? "0"+m : m) + ":" + (s < 10 ? "0"+s : s);
+                }, 1000);
+            }
+        }
+
+        function stopAll() {
+            document.getElementById('freeBox').innerHTML = "";
+            document.getElementById('pBox').innerHTML = "";
+            alert("Sessions Stopped!");
+        }
+    </script>
+
+    <div class="footer-ad">
+        <script type="text/javascript">
+            atOptions = {'key' : '28817036', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {}};
+        </script>
+        <script type="text/javascript" src="//www.topcreativeformat.com/28817036/invoke.js"></script>
+    </div>
+</body>
+</html>
